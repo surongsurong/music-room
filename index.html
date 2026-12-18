@@ -28,7 +28,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 <!-- ================= 시작 화면 ================= -->
 <style>
 #intro{position:fixed;inset:0;display:grid;place-items:center;padding:20px;overflow:auto}
-#intro .bg{position:fixed;inset:0;background:#120d0b url(scene/front.jpg) center/cover no-repeat;filter:brightness(.42) saturate(1.1)}
+#intro .bg{position:fixed;inset:0;background:#120d0b url(front.jpg) center/cover no-repeat;filter:brightness(.42) saturate(1.1)}
 #intro .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 0 30%,#120d0bcc 85%)}
 .introCard{position:relative;width:min(640px,100%);padding:26px clamp(18px,4vw,34px) 22px;text-align:center}
 .introCard .who{color:var(--mint);margin:0 0 6px;font-size:14px}
@@ -192,7 +192,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 <!-- ================= 편지 화면 ================= -->
 <style>
 #ending{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:20px;overflow:auto;background:#120d0b}
-#ending .bg{position:fixed;inset:0;background:url(scene/front.jpg) center/cover no-repeat;filter:brightness(.35) sepia(.4);animation:fadeIn 1.2s ease}
+#ending .bg{position:fixed;inset:0;background:url(front.jpg) center/cover no-repeat;filter:brightness(.35) sepia(.4);animation:fadeIn 1.2s ease}
 @keyframes fadeIn{from{opacity:0}}
 .envStage{position:relative;display:grid;justify-items:center}
 .env{position:relative;width:min(360px,80vw);aspect-ratio:3/2;transition:transform .9s ease,opacity .9s ease}
@@ -232,7 +232,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 <!-- 문제 데이터 (선생님이 고치는 파일) -->
 <script src="questions.js"></script>
 <!-- 음악실 그림의 클릭 영역 -->
-<script src="scene/hitmap.js"></script>
+<script src="hitmap.js"></script>
 
 <!-- 게임 실행 코드 -->
 <script>
@@ -293,7 +293,7 @@ $('maker').textContent = D.maker || '';
 
 /* ---------- 음악실 그림 ---------- */
 VIEWS.forEach(([k, name], i) => {
-  const im = document.createElement('img'); im.className = 'view'; im.src = `scene/${k}.jpg`; im.alt = ''; im.dataset.v = k; im.draggable = false;
+  const im = document.createElement('img'); im.className = 'view'; im.src = `${k}.jpg`; im.alt = ''; im.dataset.v = k; im.draggable = false;
   $('views').append(im);
   const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', name + '으로 보기'); b.onclick = () => { sfx.tap(); setView(i); };
   $('faces').append(b);
